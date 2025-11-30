@@ -1,0 +1,103 @@
+﻿@model web_bán_quần_áo.Models.User
+
+@{
+    ViewBag.Title = "Tạo tài khoản";
+    Layout = "~/Areas/Admin/Views/Shared/_AdminLayout.cshtml";
+}
+
+<div class="wrap-form">
+    <h2>Tạo tài khoản mới</h2>
+
+    @using (Html.BeginForm())
+    {
+        @Html.AntiForgeryToken()
+
+        <div class="item">
+            @Html.LabelFor(m => m.Username,"Tên đăng nhập")
+            @Html.TextBoxFor(m => m.Username, new { @class = "inp" })
+            @Html.ValidationMessageFor(m => m.Username)
+        </div>
+
+        <div class="item">
+            @Html.LabelFor(m => m.Password)
+            @Html.PasswordFor(m => m.Password, new { @class = "inp" })
+            @Html.ValidationMessageFor(m => m.Password)
+        </div>
+
+        <div class="item">
+            @Html.LabelFor(m => m.UserRole)
+            @Html.TextBoxFor(m => m.UserRole, new { @class = "inp" })
+            @Html.ValidationMessageFor(m => m.UserRole)
+        </div>
+
+        <button class="btn-ok" type="submit">Tạo tài khoản</button>
+    }
+
+    <a href="@Url.Action("Index")" class="back">Quay lại danh sách</a>
+</div>
+
+<style>
+
+    body {
+        background: #ffe6f2;
+    }
+
+    .wrap-form {
+        width: 350px;
+        margin: 30px auto;
+        background: white;
+        padding: 20px;
+        border-radius: 10px;
+        border: 1px solid #ffb3d9;
+    }
+
+        .wrap-form h2 {
+            text-align: center;
+            color: #ff4fa2;
+            margin-bottom: 15px;
+            font-size: 20px;
+        }
+
+    .item {
+        margin-bottom: 15px;
+    }
+
+        .item label {
+            display: block;
+            margin-bottom: 5px;
+            color: #cc4a8c;
+        }
+
+    .inp {
+        width: 100%;
+        padding: 8px;
+        padding-right:0px;
+        padding-left:0px;
+        border: 1px solid #ff99c9;
+        border-radius: 5px;
+        background: #fffafb;
+    }
+
+    .btn-ok {
+        width: 100%;
+        padding: 10px;
+        background: #ff78b8;
+        border: none;
+        color: white;
+        border-radius: 5px;
+        margin-top: 10px;
+        cursor: pointer;
+    }
+
+        .btn-ok:hover {
+            background: #ff5fa7;
+        }
+
+    .back {
+        display: block;
+        text-align: center;
+        margin-top: 15px;
+        color: #ff4fa2;
+    }
+</style>
+    

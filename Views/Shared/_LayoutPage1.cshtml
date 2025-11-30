@@ -1,0 +1,341 @@
+﻿<!DOCTYPE html>
+
+<html>
+<head>
+    <meta name="viewport" content="width=device-width" />
+    <title>@ViewBag.Title</title>
+    <link rel="stylesheet" href="~/Content/Site.css" />
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/5.15.4/css/all.min.css" />
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+    <style>
+         .logo img {
+            width: 100px;
+            height: auto;
+        }
+        a {
+            text-decoration: none;
+            color: #8B4513; 
+        }
+
+            a:hover {
+                color: #A0522D; 
+            }
+
+        body {
+            background:#f7dfdf;
+            margin: 0;
+            padding: 0;
+            color: #5C4033; 
+            font-family: 'Segoe UI', sans-serif;
+        }
+
+        header {
+            width: 100%;
+        }
+
+       
+
+        
+
+        
+        #menu a {
+            color: #8B4513;
+        }
+
+            #menu a:hover {
+                color: #A0522D;
+            }
+
+        
+        h2, h3 {
+            color: #A0522D;
+        }
+
+
+        
+        
+            
+        
+        .anh p {
+            color: #5C4033;
+        }
+
+        
+        #search-button {
+            background-color: #8B4513;
+            border: none;
+            color: #fffaf0;
+            padding: 10px 15px;
+            cursor: pointer;
+            border-radius: 4px;
+        }
+
+            #search-button:hover {
+                background-color: #A0522D;
+            }
+
+        
+        #search-input {
+            border: 1px solid #d2c4a3;
+            padding: 8px;
+            border-radius: 4px;
+            color: #5C4033;
+        }
+        
+        #menu {
+            width: 100%;
+            display: flex;
+            align-items: center;
+            justify-content: space-between; 
+            padding: 10px 20px;
+            box-sizing: border-box;
+        }
+
+            
+
+           
+            #menu nav ul {
+                list-style: none;
+                margin: 0;
+                padding: 0;
+                display: flex;
+                gap: 20px; 
+                align-items: center;
+            }
+
+                #menu nav ul li {
+                    display: inline-block;
+                }
+
+                    #menu nav ul li a {
+                        font-size: 18px;
+                    }
+
+      
+        .search-section {
+            margin-left: 20px;
+        }
+
+        .search-container {
+            display: flex;
+            align-items: center;
+            gap: 5px;
+            max-width:500px;
+        }
+
+        .container {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr); 
+            gap: 10px; 
+            padding: 10px;
+        }
+
+        .anh {
+            border: 1px solid pink;
+            padding: 5px;
+            text-align: center;
+        }
+
+            .anh img {
+                width: 100%;
+                height: auto;
+            }
+
+        .footer-bottom p {
+            color: #ffffff;
+        }
+
+        .footer-about h3 {
+            font-size: 18px;
+        }
+
+        .footer-container {
+            padding: 20px;
+            display: flex;
+            background: #ffb6c1;
+        }
+
+        .footer-contact p b {
+            color: #8b004f;
+        }
+
+        .footer {
+            background-color:pink;
+            margin-top: 20px;
+        }
+
+        .footer-map iframe {
+            border-radius: 6px;
+        }
+
+        .footer-about p {
+            line-height: 1.6;
+            color: #660033;
+        }
+
+        .footer-bottom {
+            text-align: center;
+            padding: 10px 0;
+            background: #ff8fb1;
+        }
+
+        .footer-contact h4 {
+            margin-bottom: 10px;
+        }
+
+        .footer-map h4 {
+            color: #a3004f;
+        }
+
+        .footer-about {
+            flex: 1;
+            margin-right: 20px;
+        }
+
+        .footer-contact {
+            flex: 1;
+            color: #5a0033;
+        }
+
+        .footer p {
+            font-size: 14px;
+        }
+
+        .footer-container div {
+            margin-bottom: 10px;
+        }
+
+        .footer-container h3,
+        .footer-container h4 {
+            color: #b30059;
+        }
+        .noidung {
+            margin-top: 30px;
+            padding: 20px; 
+            
+        }
+
+        
+    </style>
+</head>
+<body>
+    <header>
+
+        <div id="menu">
+            <div class="logo">
+                <a href="/TrangChu/tranghome">
+                    <img src="~/anh/logo.png" alt="logo" />
+                </a>
+            </div>
+            <nav>
+                <ul>
+                    @Html.Partial("_PersonalMenuPV", new web_bán_quần_áo.Models.PersonalMenuVM
+                    {
+                       IsLoggedIn = User.Identity.IsAuthenticated,
+                        Username = User.Identity.Name,
+                        CartCount = ViewBag.CartCount ?? 0
+ })
+                    <li> <a href="@Url.Action("Featured", "Product")">👗</a> </li>
+                    <li><a href="/Product/Categories"><img src="https://www.emojiall.com/en/header-svg/%F0%9F%A7%B0.svg" alt="icon" width="25" height="25" /></a></li>
+
+                    <li><a href="/Order/MyOrder">📦</a></li>
+                    <li>
+                        <a href="/Admin/Admin/Index" class="btn-admin"> Admin</a>
+                    </li>
+                </ul>
+            </nav>
+            <section class="search-section">
+
+                <div class="search-container">
+                    <input type="text" id="search-input" placeholder="Tìm kiếm sản phẩm" />
+                    <button id="search-button"><i class="fas fa-search"></i></button>
+                </div>
+            </section>
+        </div>
+       
+    </header>
+    <section class="noidung">
+        @RenderBody()
+    </section>
+    <footer class="footer">
+        <div class="footer-container">
+            <div class="footer-about">
+                <h3> Thời trang nữ  </h3>
+                <p>
+                    Chuyên cung cấp thời trang nữ, mang đến cho người phụ nữ sự xinh đẹp
+                </p>
+            </div>
+            <br>
+            <div class="footer-about">
+                <h3>CHĂM SÓC KHÁCH HÀNG</h3>
+                <p>
+                    Giới Thiệu
+                    <br>
+                    Liên Hệ
+                    <br>
+                    Chính Sách Vận Chuyển
+                    <br>
+                    Câu Hỏi Thường Gặp
+                    <br>
+                    Hình Thức Thanh Toán
+                    <br>
+                    Bảo Mật Thông Tin
+                    <br>
+                    Chính Sách Hoàn Tiền
+                    <br>
+                    Xử Lý Khiếu Nại
+                    <br>
+                    Blog
+                    <br>
+                </p>
+            </div>
+            <br>
+            <div class="footer-about">
+                <h3>Thời trang nữ </h3>
+                <p>
+                    Cửa hàng chính: Đường Sư Vạn Hạnh, Quận 10, TP.HCM
+                    <br>
+                    Cửa Hàng TP.HCM: 225/3 Nguyễn Đình Chiểu, Phường Bàn Cờ, TP.HCM
+                    <br>
+                    Chi nhánh Hà Nội: 34B Lý Nam Đế, Hoàn Kiếm, Hà Nội
+                    <br>
+                </p>
+            </div>
+            <div class="footer-contact">
+                <h4>Liên hệ</h4>
+                <p><b><i class="fa-solid fa-phone"></i> Điện thoại:</b> 092192929</p>
+                <p><b><i class="fa-solid fa-envelope"></i> Email:</b> uyenbui0312006@gmail.com</p>
+                <p><b><i class="fa-solid fa-globe"></i> Website:</b> <a href="https://huflit.edu.vn" target="_blank">huflit.edu.vn</a></p>
+                <p><b><i class="fa-solid fa-location-dot"></i> Địa chỉ:</b> Đường Sư Vạn Hạnh, Quận 10, TP.HCM</p>
+            </div>
+            <br>
+            <div class="footer-map">
+                <h4>Vị trí của chúng tôi</h4>
+                <iframe src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3919.453933756152!2d106.6647379012723!3d10.776503259148967!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x31752ec8c56b7c9f%3A0x8c2c9b3f35cbd51a!2zU8O5IFbhuqFuIEjhuqFu!5e0!3m2!1svi!2s!4v1678512345678"
+                        width="300" height="200" style="border:0;" allowfullscreen loading="lazy">
+                </iframe>
+            </div>
+        </div>
+
+        <div class="footer-bottom">
+            <p> Thời trang nữ  | Thiết kế bởi <b>Phương Uyên</b> 💖</p>
+        </div>
+    </footer>
+    
+    <script>
+        document.getElementById("search-button").addEventListener("click", function () {
+            var keyword = document.getElementById("search-input").value.trim();
+            if (keyword !== "") {
+                window.location.href = '/Product/Search?keyword=' + encodeURIComponent(keyword);
+            }
+        });
+
+        // cho phép nhấn Enter cũng search
+        document.getElementById("search-input").addEventListener("keypress", function (e) {
+            if (e.key === 'Enter') {
+                document.getElementById("search-button").click();
+            }
+        });
+    </script>
+</body>
+</html>

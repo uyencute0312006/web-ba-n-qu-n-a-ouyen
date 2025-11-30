@@ -1,0 +1,57 @@
+﻿@model web_bán_quần_áo.Models.ProductSearchVM
+
+<table class="bang-san-pham">
+    <thead>
+        <tr>
+            <th>@Html.DisplayNameFor(m => m.Products.FirstOrDefault().ProductName)</th>
+            <th>@Html.DisplayNameFor(m => m.Products.FirstOrDefault().ProductDecription)</th>
+            <th>@Html.DisplayNameFor(m => m.Products.FirstOrDefault().ProductPrice)</th>
+            <th>@Html.DisplayNameFor(m => m.Products.FirstOrDefault().ProductImage)</th>
+            <th>@Html.DisplayNameFor(m => m.Products.FirstOrDefault().Category.CategoryName)</th>
+            <th>Hành động</th>
+        </tr>
+    </thead>
+    <tbody>
+        @foreach (var sp in Model.Products)
+        {
+            <tr>
+                <td>@Html.DisplayFor(modelItem => sp.ProductName)</td>
+                <td>@Html.DisplayFor(modelItem => sp.ProductDecription)</td>
+                <td>@Html.DisplayFor(modelItem => sp.ProductPrice)</td>
+                <td>
+                    @if (!string.IsNullOrEmpty(sp.ProductImage))
+                    {
+                        <img src="@Url.Content(sp.ProductImage)" alt="@sp.ProductName" style="width:120px; border-radius:5px;" />
+                    }
+                    else
+                    {
+                        <span>Không có ảnh</span>
+                    }
+                </td>
+                <td>@Html.DisplayFor(modelItem => sp.Category.CategoryName)</td>
+                <td>
+                    @Html.ActionLink("Sửa", "Edit", new { id = sp.ProductID }, new { @class = "nut-hanh-dong" }) |
+                    @Html.ActionLink("Chi tiết", "Details", new { id = sp.ProductID }, new { @class = "nut-hanh-dong" }) |
+                    @Html.ActionLink("Xóa", "Delete", new { id = sp.ProductID }, new { @class = "nut-hanh-dong" })
+                </td>
+            </tr>
+        }
+    </tbody>
+</table>
+
+@if (Model.TotalPages > 1)
+{
+    <div class="pagination">
+        @for (int i = 1; i <= Model.TotalPages; i++)
+        {
+            if (i == Model.Page)
+            {
+                <span style="font-weight:bold;">@i</span>
+            }
+            else
+            {
+                @Html.ActionLink(i.ToString(), "Index", "Products", new { area = "Admin", page = i, keyword = Model.Keyword, sortOrder = Model.SortOrder }, null)
+            }
+        }
+    </div>
+}

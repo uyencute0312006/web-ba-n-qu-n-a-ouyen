@@ -1,0 +1,57 @@
+﻿
+@{
+    ViewBag.Title = "Featured";
+    Layout = "~/Views/Shared/_LayoutPage1.cshtml";
+}
+
+
+@model List<web_bán_quần_áo.Models.Product>
+
+<h2 style="color:#A0522D">Tất cả sản phẩm</h2>
+<div class="container">
+    @foreach (var product in Model)
+    {
+        <div class="anh">
+            <img src="@Url.Content(product.ProductImage)" />
+            <p>@product.ProductName</p>
+            <p>@product.ProductPrice VNĐ</p>
+            <a href="@Url.Action("Details", "Product", new { id = product.ProductID })" class="btn-details">Xem chi tiết</a>
+        </div>
+    }
+</div>
+
+<div class="pagination">
+    @for (int i = 1; i <= ViewBag.TotalPages; i++)
+    {
+        if (i == ViewBag.CurrentPage)
+        {
+            <span class="current">@i</span>
+        }
+        else
+        {
+            <a href="@Url.Action("Featured", "Product", new { page = i })">@i</a>
+        }
+    }
+</div>
+
+<style>
+    h2 {
+        text-align: center;
+    }
+
+    .pagination {
+        text-align: center;
+        margin-top: 20px;
+    }
+
+        .pagination a {
+            margin: 0 5px;
+            text-decoration: none;
+        }
+
+        .pagination .current {
+            font-weight: bold;
+            margin: 0 5px;
+        }
+</style>
+

@@ -1,0 +1,117 @@
+﻿@model web_bán_quần_áo.Models.ProductSearchVM
+@{
+    ViewBag.Title = "Sản phẩm";
+    Layout = "~/Areas/Admin/Views/Shared/_AdminLayout.cshtml";
+}
+
+<h2>Danh sách sản phẩm</h2>
+
+@using (Html.BeginForm("Index", "Products", FormMethod.Get, new { area = "Admin" }))
+{
+    @Html.TextBoxFor(m => m.Keyword, new { @placeholder = "Tìm sản phẩm..." })
+    @Html.TextBoxFor(m => m.MinPrice, new { @placeholder = "Giá tối thiểu", type = "number" })
+    @Html.TextBoxFor(m => m.MaxPrice, new { @placeholder = "Giá tối đa", type = "number" })
+
+    <select name="sortOrder">
+        <option value="">-- Sắp xếp --</option>
+        <option value="name_asc" @(Model.SortOrder == "name_asc" ? "selected" : "")>Tên A-Z</option>
+        <option value="name_desc" @(Model.SortOrder == "name_desc" ? "selected" : "")>Tên Z-A</option>
+        <option value="price_asc" @(Model.SortOrder == "price_asc" ? "selected" : "")>Giá tăng</option>
+        <option value="price_desc" @(Model.SortOrder == "price_desc" ? "selected" : "")>Giá giảm</option>
+    </select>
+    <button type="submit">Tìm</button>
+}
+
+<p>
+    @Html.ActionLink("Thêm sản phẩm mới", "Create", null, new { @class = "nut-tao-moi" })
+</p>
+@Html.Partial("_PVListProduct", Model)
+
+<style>
+    body {
+        font-family: Arial;
+        background: #ffe6f3;
+        line-height: 1.5;
+    }
+
+    h2 {
+        text-align: center;
+        color: #ff3399;
+        margin-top: 20px;
+    }
+
+    .bang-san-pham {
+        width: 90%;
+        margin: auto;
+        border-collapse: collapse;
+        border: 1px solid #ff99cc;
+    }
+
+        .bang-san-pham th, .bang-san-pham td {
+            border: 1px solid #ff99cc;
+            padding: 8px;
+            text-align: left;
+        }
+
+        .bang-san-pham th {
+            background: #ff99cc;
+            color: white;
+        }
+
+        .bang-san-pham td {
+            background: #fff0f5;
+            color: #ff3399;
+        }
+
+        .bang-san-pham tr:nth-child(even) td {
+            background: #ffd6eb;
+        }
+
+        .bang-san-pham tr:hover td {
+            background: #ffb3d9;
+            transform: scale(1.002);
+            transition: 0.2s;
+        }
+
+    .nut-tao-moi {
+        background: #ff66b3;
+        color: white;
+        padding: 6px 12px;
+        border-radius: 5px;
+        font-weight: bold;
+        text-decoration: none;
+    }
+
+        .nut-tao-moi:hover {
+            background: #ff3399;
+        }
+
+    button {
+        background: #ff99cc;
+        color: white;
+        border: none;
+        padding: 5px 10px;
+        border-radius: 5px;
+    }
+
+        button:hover {
+            background: #ff66b3;
+        }
+
+    .pagination {
+        text-align: center;
+        margin: 20px 0;
+    }
+
+        .pagination a {
+            color: #ff3399;
+            text-decoration: none;
+            margin: 0 3px;
+        }
+
+        .pagination span {
+            margin: 0 3px;
+            font-weight: bold;
+            color: #ff3399;
+        }
+</style>

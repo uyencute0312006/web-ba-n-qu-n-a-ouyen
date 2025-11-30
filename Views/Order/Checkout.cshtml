@@ -1,0 +1,152 @@
+﻿@model web_bán_quần_áo.Models.CheckoutVM
+
+@{
+    ViewBag.Title = "Checkout";
+
+    decimal shippingFee = 0;
+    if (Model.ShippingMethod == "Giao hàng nhanh")
+    {
+        shippingFee = 30;
+    }
+    else if (Model.ShippingMethod == "Giao hàng tiết kiệm")
+    {
+        shippingFee = 0;
+    }
+
+    decimal totalAmount = Model.CartItems.Sum(c => c.TotalPrice) + shippingFee;
+    Layout = "~/Views/Shared/_LayoutPage1.cshtml";
+}
+
+<div style="display:flex; justify-content:center; padding:20px;">
+    <form method="post" action="@Url.Action("PlaceOrder","Order")" style="width:600px; border:1px solid pink; padding:15px; border-radius:10px; background:#fff0fa;">
+
+        <h2 style="text-align:center; color:hotpink;">Thanh toán</h2>
+
+        <h3>Thông tin nhận hàng</h3>
+        <p>Họ tên: <input type="text" name="Username" value="@Model.Username" /></p>
+        <p>Địa chỉ: <input type="text" name="ShippingAddress" value="@Model.ShippingAddress" /></p>
+        <p>Số điện thoại: <input type="text" name="RecipientPhone" value="@Model.RecipientPhone" /></p>
+
+        <h3>Hình thức thanh toán</h3>
+        <select id="paymentMethod" name="PaymentMethod">
+            <option value="COD" @(Model.PaymentMethod == "COD" ? "selected" : "")>Thanh toán khi nhận hàng</option>
+            <option value="Chuyển khoản" @(Model.PaymentMethod == "Chuyển khoản" ? "selected" : "")>Chuyển khoản</option>
+        </select>
+
+        <div id="bankInfo" style="margin:10px 0; display:@(Model.PaymentMethod == "Chuyển khoản" ? "block" : "none");">
+            <p>Tên tài khoản: <b>BUI PHUONG uYEN</b></p>
+            <p>Ngân hàng:MB bank</p>
+            <p>Số tài khoản: <b>0909525198</b></p>
+            <p>Nội dung chuyển khoản: <b>Mã đơn hàng</b></p>
+        </div>
+
+        <script>
+            var paymentSelect = document.getElementById('paymentMethod');
+            var bankDiv = document.getElementById('bankInfo');
+
+            paymentSelect.addEventListener('change', function () {
+                if (this.value === 'Chuyển khoản') {
+                    bankDiv.style.display = 'block';
+                } else {
+                    bankDiv.style.display = 'none';
+                }
+            });
+        </script>
+
+        <h3>Hình thức giao hàng</h3>
+        <select name="ShippingMethod">
+            <option value="Giao hàng nhanh" @(Model.ShippingMethod == "Giao hàng nhanh" ? "selected" : "")>Giao hàng nhanh (+30.000 VNĐ)</option>
+            <option value="Giao hàng tiết kiệm" @(Model.ShippingMethod == "Giao hàng tiết kiệm" ? "selected" : "")>Giao hàng tiết kiệm (+0 VNĐ)</option>
+        </select>
+
+        <h3>Đơn hàng</h3>
+        <table border="1" style="width:100%; border-collapse:collapse; text-align:center;">
+            <tr>
+            <tr>
+                <th>Hình</th>
+                <th>Sản phẩm</th>
+                <th>Đơn giá</th>
+                <th>Số lượng</th>
+                <th>Thành tiền</th>
+            </tr>
+
+
+            @foreach (var item in Model.CartItems)
+            {
+                <tr>
+                    <td style="text-align:center;">
+                        <img src="@Url.Content(item.ProductImage)"
+                             alt="@item.ProductName"
+                             style="width:80px; height:auto; border-radius:5px;" />
+                    </td>
+                    <td>@item.ProductName</td>
+                    <td>@item.UnitPrice.ToString("N0")</td>
+                    <td>@item.Quantity</td>
+                    <td>@item.TotalPrice.ToString("N0")</td>
+                </tr>
+            }
+            <tr>
+                <td colspan="3">Phí giao hàng:</td>
+                <td>@shippingFee.ToString("N0") VNĐ</td>
+            </tr>
+            <tr>
+                <td colspan="3">Tổng tiền:</td>
+                <td>@totalAmount.ToString("N0") VNĐ</td>
+            </tr>
+        </table>
+
+        <div style="text-align:center; margin-top:10px;">
+            <button type="submit">Đặt hàng</button>
+        </div>
+
+    </form>
+</div>
+
+<style>
+    input[type=text] {
+        width: 300px;
+        padding: 3px;
+        margin: 5px 0;
+        border: 1px solid #ff99cc
+    }
+
+    select {
+        padding: 3px;
+        margin: 5px 0;
+        border: 1px solid #ff99cc
+    }
+
+    th {
+        background: pink;
+        color: white;
+        padding: 5px;
+        border: 1px solid #ffb6e6
+    }
+
+    td {
+        padding: 5px;
+        border: 1px solid #ffcce9
+    }
+
+    tr:nth-child(even) {
+        background: #fff0fa
+    }
+
+    button {
+        background: hotpink;
+        border: none;
+        padding: 7px 15px;
+        cursor: pointer;
+        color: white;
+        font-weight: bold
+    }
+
+        button:hover {
+            background: deeppink
+        }
+
+    body {
+        background: #ffe6f7;
+        font-family: arial
+    }
+</style>

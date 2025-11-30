@@ -1,0 +1,184 @@
+﻿@{
+    ViewBag.Title = "Index";
+    Layout = "~/Views/Shared/_LayoutPage1.cshtml"; }
+   
+
+@model web_bán_quần_áo.Models.ProfileVM
+
+
+<div class="khung">
+
+    <h2>Thông tin cá nhân</h2>
+
+
+
+    
+    @if (TempData["InfoSuccess"] != null)
+    {
+        <div class="alert alert-success">@TempData["InfoSuccess"]</div>
+    }
+
+    @if (TempData["PwSuccess"] != null)
+    {
+        <div class="alert alert-success">@TempData["PwSuccess"]</div>
+    }
+
+    @if (TempData["PwError"] != null)
+    {
+        <div class="alert alert-danger">@TempData["PwError"]</div>
+    }
+
+    
+    <h3>Cập nhật thông tin</h3>
+    @using (Html.BeginForm("UpdateInfo", "Profile", FormMethod.Post))
+    {
+        @Html.AntiForgeryToken()
+
+        <div class="form-group">
+            <label>Họ tên</label>
+            @Html.TextBoxFor(m => m.FullName, new { @class = "form-control", @readonly = "readonly" })
+        </div>
+
+        <div class="form-group">
+            <label>Email</label>
+            @Html.TextBoxFor(m => m.Email, new { @class = "form-control" })
+        </div>
+
+        <div class="form-group">
+            <label>Số điện thoại</label>
+            @Html.TextBoxFor(m => m.Phone, new { @class = "form-control" })
+        </div>
+
+        <div class="form-group">
+            <label>Địa chỉ</label>
+            @Html.TextAreaFor(m => m.Address, new { @class = "form-control" })
+        </div>
+
+        <button type="submit" class="btn btn-primary">Lưu thay đổi</button>
+    }
+
+    <hr />
+
+    
+    <h3>Đổi mật khẩu</h3>
+    @using (Html.BeginForm("ChangePassword", "Profile", FormMethod.Post))
+    {
+        @Html.AntiForgeryToken()
+
+        <div class="form-group">
+            <label>Mật khẩu cũ</label>
+            @Html.PasswordFor(m => m.OldPassword, new { @class = "form-control" })
+        </div>
+
+        <div class="form-group">
+            <label>Mật khẩu mới</label>
+            @Html.PasswordFor(m => m.NewPassword, new { @class = "form-control" })
+        </div>
+
+        <button type="submit" class="btn btn-warning">Đổi mật khẩu</button>
+    }
+
+</div>
+
+<style>
+    #top {
+        background-color: #ffbbbb;
+        height: 30px;
+    }
+
+    body {
+        background-color: #ffbbbb;
+        height: 100%;
+    }
+
+    .khung {
+        width: 450px;
+        margin: 20px auto;
+        padding: 10px;
+        background: #fff;
+    }
+
+    h2 {
+        font-size: 23px;
+        margin-bottom: 17px;
+        color: #333;
+    }
+
+
+    form {
+        margin-bottom: 31px;
+        padding: 7px;
+        border: 1px solid #ddd;
+        background-color: #fafafa;
+    }
+
+
+    label {
+        display: block;
+        margin-bottom: 4px;
+        font-weight: bold;
+    }
+
+
+    .form-control {
+        width: 100%;
+        padding: 5px;
+        padding-right: 1px;
+        margin-bottom: 9px;
+        border: 1px solid #aaa;
+        border-radius: 3px;
+        font-size: 14px;
+    }
+
+
+    .btn {
+        padding: 7px 13px;
+        cursor: pointer;
+        border: none;
+        border-radius: 3px;
+    }
+
+
+    .btn-primary {
+        background-color: #2a6ad1;
+        color: white;
+    }
+
+
+    .btn-warning {
+        background-color: #e7a10b;
+        color: #000;
+    }
+
+
+    .alert {
+        padding: 8px;
+        margin-bottom: 12px;
+        border-radius: 3px;
+    }
+
+    .alert-success {
+        background: #c8f7c5;
+        color: #2d682d;
+    }
+
+    .alert-danger {
+        background: #ffbbbb;
+        color: #7f0000;
+    }
+
+
+    hr {
+        margin-top: 25px;
+        margin-bottom: 20px;
+        border: 0;
+        border-top: 1px solid #ccc;
+    }
+
+
+    h3 {
+        margin-top: 18px;
+        margin-bottom: 8px;
+        color: #444;
+    }
+</style>

@@ -1,0 +1,150 @@
+﻿@{
+    ViewBag.Title = "Register";
+    Layout = "~/Views/Shared/_LayoutPage1.cshtml";
+}
+
+@model web_bán_quần_áo.Models.RegisterVM
+<!DOCTYPE html>
+<html>
+<head>
+    <meta charset="utf-8" />
+    <title>Đăng ký</title>
+    <link rel="stylesheet" href="~/Content/Site.css" />
+    <style>
+        body {
+            background-color: #ffd6eb;
+            font-family: Arial;
+            margin: 0;
+            padding: 0;
+        }
+
+
+        .header {
+            background-color: #ff4fa3;
+            padding: 10px 20px;
+            color: white;
+            text-align: right;
+        }
+
+            .header a {
+                color: white;
+                text-decoration: none;
+                margin-left: 15px;
+                font-weight: bold;
+            }
+
+                .header a:hover {
+                    text-decoration: underline;
+                }
+
+
+        .form-box {
+            width: 300px;
+            margin: 50px auto;
+            padding: 20px;
+            background: white;
+            border-radius: 5px;
+        }
+
+        input[type=text], input[type=password] {
+            border: 1px solid pink;
+            width: 100%;
+            padding: 5px;
+        }
+
+        label {
+            display: block;
+            margin-top: 10px;
+        }
+
+        .btn-sub {
+            background-color: pink;
+            padding: 8px;
+            margin-top: 15px;
+            width: 100%;
+            border: none;
+            border-radius: 3px;
+        }
+
+            .btn-sub:hover {
+                background-color: #ffaed7;
+                cursor: pointer;
+            }
+
+        .validation-message {
+            color: red;
+        }
+
+        h2 {
+            color: #ff4fa3;
+            text-align: center;
+        }
+
+        
+        .login-link {
+            text-align: center;
+            margin-top: 10px;
+        }
+
+        .login-link a {
+            color: #ff4fa3;
+            text-decoration: none;
+            font-weight: bold;
+        }
+
+            .login-link a:hover {
+                text-decoration: underline;
+            }
+    </style>
+</head>
+<body>
+
+  
+   
+
+    @using (Html.BeginForm("Register", "Account", FormMethod.Post))
+    {
+        @Html.AntiForgeryToken()
+
+<div class="form-box">
+    <h2>Đăng ký tài khoản</h2>
+    <label>@Html.LabelFor(m => m.UserName)</label>
+    @Html.TextBoxFor(m => m.UserName)
+    @Html.ValidationMessageFor(m => m.UserName)
+
+    <label>@Html.LabelFor(m => m.Password)</label>
+    @Html.PasswordFor(m => m.Password)
+    @Html.ValidationMessageFor(m => m.Password)
+
+    <label>@Html.LabelFor(m => m.ConfirmPassword)</label>
+    @Html.PasswordFor(m => m.ConfirmPassword)
+    @Html.ValidationMessageFor(m => m.ConfirmPassword)
+
+    <label>@Html.LabelFor(m => m.CustomerName)</label>
+    @Html.TextBoxFor(m => m.CustomerName)
+    @Html.ValidationMessageFor(m => m.CustomerName)
+
+    <label>@Html.LabelFor(m => m.CustomerNumber)</label>
+    @Html.TextBoxFor(m => m.CustomerNumber)
+    @Html.ValidationMessageFor(m => m.CustomerNumber)
+
+    <label>@Html.LabelFor(m => m.CustomerEmail)</label>
+    @Html.TextBoxFor(m => m.CustomerEmail)
+    @Html.ValidationMessageFor(m => m.CustomerEmail)
+
+    <label>@Html.LabelFor(m => m.CustomerAddress)</label>
+    @Html.TextBoxFor(m => m.CustomerAddress)
+    @Html.ValidationMessageFor(m => m.CustomerAddress)
+
+    <button type="submit" class="btn-sub">Đăng ký</button>
+
+    <!-- Link đăng nhập -->
+    <div class="login-link">
+        <span>Đã có tài khoản? </span><a href="@Url.Action("Login", "Account")">Đăng nhập</a>
+    </div>
+
+</div>
+    }
+
+</body>
+</html>

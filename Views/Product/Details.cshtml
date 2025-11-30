@@ -1,0 +1,118 @@
+﻿@model web_bán_quần_áo.Models.ProductDetailVM
+@{
+    ViewBag.Title = "Chi tiết sản phẩm";
+    Layout = "~/Views/Shared/_LayoutPage1.cshtml";
+}
+
+
+
+<div class="container-sp">
+    <div class="hinhanh">
+        @if (!string.IsNullOrEmpty(Model.Product.ProductImage))
+        {
+            <img src="@Url.Content(Model.Product.ProductImage)" alt="@Model.Product.ProductName" />
+        }
+        else
+        {
+            <div style="height:150px; background:#eee; text-align:center; line-height:150px;">Không có ảnh</div>
+        }
+    </div>
+
+    <div class="chitiet">
+        <div class="ten-sp">@Model.Product.ProductName</div>
+        <div class="gia-sp">Giá: @Model.Product.ProductPrice VNĐ</div>
+        <div class="mota-sp">Mô tả: @Model.Product.ProductDecription</div>
+
+        @using (Html.BeginForm("AddItem", "Order", FormMethod.Post))
+        {
+            @Html.Hidden("ProductID", Model.Product.ProductID)
+            <div class="soluong">
+                <label>Số lượng:</label>
+                <input type="number" name="quantity" value="1" min="1" style="width:50px; padding:3px;" />
+            </div>
+            <div>
+                <button type="submit" class="nutdathang">Thêm giỏ hàng</button>
+                <button type="submit" class="nutmuangay">Mua ngay</button>
+            </div>
+        }
+    </div>
+</div>
+<style>
+    .container-sp {
+        background: pink;
+        width: 600px;
+        display: flex;
+        padding: 15px;
+        border: 1px solid #ccc;
+        margin: 20px auto;
+        border-radius: 5px;
+    }
+
+    .hinhanh img {
+        width: 100%;
+        border-radius: 5px;
+    }
+
+    .hinhanh {
+        flex: 1;
+        margin-right: 15px;
+    }
+
+    .chitiet {
+        flex: 1;
+        display: flex;
+        flex-direction: column;
+    }
+
+    .ten-sp {
+        font-size: 25px;
+        font-weight: bold;
+        margin-bottom: 8px;
+        color: white;
+    }
+
+    .gia-sp {
+        font-size: 22px;
+        color: #ff1c5b;
+        margin-bottom: 8px;
+    }
+
+    .mota-sp {
+        font-size: 14px;
+        margin-bottom: 10px;
+    }
+
+    .soluong {
+        margin-bottom: 10px;
+    }
+
+    .nutdathang {
+        background: orange;
+        color: white;
+        padding: 6px 12px;
+        cursor: pointer;
+        border: none;
+        margin-right: 5px;
+        font-size: 13px;
+        border-radius: 3px;
+    }
+
+        .nutdathang:hover {
+            background: #cc6d00;
+        }
+
+    .nutmuangay {
+        background: green;
+        color: white;
+        padding: 6px 12px;
+        cursor: pointer;
+        border: none;
+        margin-right: 5px;
+        font-size: 13px;
+        border-radius: 3px;
+    }
+
+        .nutmuangay:hover {
+            background: #006600;
+        }
+</style>

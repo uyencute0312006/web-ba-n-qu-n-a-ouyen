@@ -1,0 +1,106 @@
+﻿@{
+    ViewBag.Title = "Login";
+    Layout = "~/Views/Shared/_LayoutPage1.cshtml";
+  
+}
+
+
+@model web_bán_quần_áo.Models.LoginVM
+
+
+<div class="login-box">
+
+    <h2 class="login-title">Đăng nhập</h2>
+
+    @using (Html.BeginForm("Login", "Account", FormMethod.Post))
+    {
+        @Html.AntiForgeryToken()
+
+        <label>Tên đăng nhập</label>
+        @Html.TextBoxFor(m => m.UserName, new { @class = "login-input" })
+        @Html.ValidationMessageFor(m => m.UserName, "", new { @class = "err" })
+
+        <label>Mật khẩu</label>
+        @Html.PasswordFor(m => m.Password, new { @class = "login-input" })
+        @Html.ValidationMessageFor(m => m.Password, "", new { @class = "err" })
+
+        <button type="submit" class="login-btn">Đăng nhập</button>
+
+        <p class="reg">
+            Chưa có tài khoản?
+            @Html.ActionLink("Đăng ký", "Register", "Account")
+        </p>
+    }
+</div>
+<style>
+    .login-box {
+        background: white;
+        padding: 20px;
+        margin: auto;
+        width: 270px;
+        border-radius: 5px;
+        margin-top: 40px;
+    }
+
+    .login-title {
+        text-align: center;
+        color: #ff4da6;
+        font-size: 22px;
+        margin-bottom: 15px;
+    }
+
+    .login-input {
+        width: 100%;
+        border: 1px solid #f7a8c4;
+        padding: 6px;
+        margin-top: 3px;
+        margin-bottom: 10px;
+        border-radius: 3px;
+    }
+
+    .login-btn {
+        width: 100%;
+        background: #ffa4d3;
+        padding: 7px;
+        border: none;
+        margin-top: 10px;
+        cursor: pointer;
+    }
+
+        .login-btn:hover {
+            background: #ff73bb;
+        }
+
+    label {
+        font-size: 14px;
+        margin-top: 10px;
+        display: block;
+        color: #444;
+    }
+
+    .err {
+        color: red;
+        font-size: 12px;
+    }
+
+    body {
+        background: #ffe0ef;
+        font-family: Arial;
+    }
+
+    a {
+        color: #ff3d99;
+        text-decoration: none;
+    }
+
+    .reg {
+        font-size: 13px;
+        margin-top: 10px;
+        text-align: center;
+    }
+
+    .login-box input:focus {
+        outline: none;
+        border-color: #ff3d99;
+    }
+</style>

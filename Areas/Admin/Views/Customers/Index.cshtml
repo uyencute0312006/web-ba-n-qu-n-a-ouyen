@@ -1,0 +1,126 @@
+﻿@model IEnumerable<web_bán_quần_áo.Models.Customer>
+
+@{
+    ViewBag.Title = "Danh sách khách hàng";
+    Layout = "~/Areas/Admin/Views/Shared/_AdminLayout.cshtml";
+}
+
+<h2>Danh sách khách hàng</h2>
+
+<p>
+    @Html.ActionLink("➕ Tạo khách hàng mới", "Create")
+</p>
+
+<table class="table">
+    <tr>
+        <th>@Html.DisplayNameFor(m => m.CustomerName)</th>
+        <th>@Html.DisplayNameFor(m => m.CustomerPhone)</th>
+        <th>@Html.DisplayNameFor(m => m.CustomerEmail)</th>
+        <th>@Html.DisplayNameFor(m => m.CustomerAddress)</th>
+        <th>@Html.DisplayNameFor(m => m.User.Password)</th>
+        <th>Hành động</th>
+    </tr>
+
+    @foreach (var item in Model)
+    {
+        <tr>
+            <td>@item.CustomerName</td>
+            <td>@item.CustomerPhone</td>
+            <td>@item.CustomerEmail</td>
+            <td>@item.CustomerAddress</td>
+            <td>@item.User.Password</td>
+            <td>
+                @Html.ActionLink("Chi tiết", "Details", new { id = item.CustomerID })
+            </td>
+        </tr>
+    }
+</table>
+
+<style>
+    body {
+        background: #ffe6f4;
+        font-family: Arial;
+        margin: 0;
+        padding: 0;
+        line-height: 1.5;
+    }
+
+    h2 {
+        color: #ff2a8b;
+        text-align: center;
+        text-shadow: 1px 1px 2px #ffcce5;
+        font-size: 27px;
+        margin-top: 20px;
+    }
+
+    .table {
+        width: 90%;
+        border-collapse: collapse;
+        margin: auto;
+        border: 2px solid #ff9bcf;
+        box-shadow: 0 0 8px #ffc0df;
+        background: white;
+    }
+
+        .table th {
+            padding: 10px;
+            background: #ffb6d9;
+            color: #a8005f;
+            border: 1px solid #ff9bcf;
+            text-align: left;
+        }
+
+        .table td {
+            padding: 7px;
+            border: 1px solid #ff9bcf;
+            background: #ffe6f4;
+            font-size: 14px;
+            color: #b3006e;
+        }
+
+        .table tr:nth-child(even) {
+            background: #ffd6eb;
+        }
+
+        .table tr:hover {
+            background: #ffcae5;
+            transform: scale(1.002);
+            transition: 0.2s;
+        }
+
+    a {
+        color: #ff2a8b;
+        text-decoration: none;
+        font-weight: bold;
+    }
+
+        a:hover {
+            color: #b3006e;
+            text-decoration: underline;
+        }
+
+    p {
+        text-align: center;
+        margin: 20px;
+    }
+
+        p a {
+            background: #ff66b2;
+            color: white;
+            padding: 7px 12px;
+            border-radius: 12px;
+            font-weight: bold;
+            text-decoration: none;
+            box-shadow: 1px 1px 4px #ff9ad0;
+        }
+
+            p a:hover {
+                background: #ff8bc8;
+                color: white;
+            }
+
+   
+    body {
+        line-height: 1.6;
+    }
+</style>

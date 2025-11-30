@@ -1,0 +1,78 @@
+﻿@{
+    ViewBag.Title = "ProfileInfo";
+    Layout = "~/Views/Shared/_LayoutPage1.cshtml";
+   
+}
+
+
+@model web_bán_quần_áo.Models.ProfileVM
+<style>
+
+    .profile-box {
+        border: 1px solid #ccc;
+        width: 400px;
+        padding: 20px;
+        margin: 50px auto;
+        background-color: #f9f9f9;
+        border-radius: 10px;
+    }
+
+        .profile-box h2 {
+            text-align: center;
+            color: #333;
+            font-family: Arial;
+        }
+
+        .profile-box p {
+            font-size: 14px;
+            margin: 5px 0;
+            color: #444;
+        }
+
+        .profile-box strong {
+            color: #555;
+        }
+
+    .avatar {
+        width: 100px;
+        height: 100px;
+        border-radius: 50%;
+        display: block;
+        margin: 0 auto 15px auto;
+        border: 2px solid #666;
+    }
+
+    .profile-box {
+        background-color: #ffcde5;
+        padding-bottom: 30px;
+    }
+
+        .profile-box p:nth-child(odd) {
+            background-color: #ddf;
+            padding-left: 5px;
+        }
+
+    #top {
+        background-color: aquamarine;
+        height: 30px;
+        width: 100%;
+    }
+</style>
+
+<div class="profile-box">
+
+
+    <h2>Thông tin cá nhân</h2>
+    <p><strong>Họ tên:</strong> @Model.FullName</p>
+    <p><strong>Username:</strong> @Model.Username</p>
+    <p><strong>Email:</strong> @Model.Email</p>
+    <p><strong>Số điện thoại:</strong> @Model.Phone</p>
+    <p><strong>Địa chỉ:</strong> @Model.Address</p>
+</div>
+<div style="text-align:center; margin-top:20px;">
+    <a href="@Url.Action("Index", "Profile")"
+       style="display:inline-block; padding:10px 20px; background-color:#4CAF50; color:white; text-decoration:none; border-radius:5px;">
+        Cập nhật thông tin
+    </a>
+</div>
+

@@ -1,0 +1,97 @@
+﻿@model web_bán_quần_áo.Models.PersonalMenuVM
+
+<div id="personal-menu">
+    <ul>
+        
+        <li class="dropdown">
+            <a href="#" id="dropbtn">
+                @if (Model.IsLoggedIn)
+                {
+                    @:Hello, @Model.Username
+                }
+                else
+                {
+                    @:Tài khoản
+                }
+            </a>
+
+            <ul id="dropdown-content">
+                @if (!Model.IsLoggedIn)
+                {
+                    <li><a href="@Url.Action("Register", "Account")">Đăng ký</a></li>
+                    <li><a href="@Url.Action("Login", "Account")">Đăng nhập</a></li>
+                }
+                else
+                {
+                    <li><a href="@Url.Action("ProfileInfo", "Profile")">Thông tin tài khoản</a></li>
+                    <li>
+                        @using (Html.BeginForm("Logout", "Account", FormMethod.Post))
+                        {
+                            @Html.AntiForgeryToken()
+                            <button type="submit" class="logout-btn">Đăng xuất</button>
+                        }
+                    </li>
+                }
+            </ul>
+        </li>
+
+        <li>
+            @{
+                var cart = Session["Cart"] as List<web_bán_quần_áo.Models.CartItem>;
+                int cartCount = (cart != null) ? cart.Sum(c => c.Quantity) : 0;
+            }
+            <a href="@Url.Action("Index", "Order")"><i class="fas fa-shopping-cart"></i> (@cartCount)</a>
+        </li>
+    </ul>
+</div>
+<style>
+    #personal-menu ul {
+        list-style: none;
+        margin: 0;
+        padding: 0;
+        display: flex;
+        gap: 10px;
+    }
+
+    #personal-menu li {
+        position: relative;
+    }
+
+    #personal-menu a {
+        text-decoration: none;
+        color: brown;
+        padding: 5px;
+        display: block;
+    }
+
+    #dropdown-content {
+        display: none;
+        position: absolute;
+        top: 100%;
+        left: 0;
+        background: #eee;
+        min-width: 120px;
+    }
+
+        #dropdown-content li a, .logout-btn {
+            display: block;
+            padding: 5px 10px;
+            color: darkred;
+            border: none;
+            background: none;
+            text-align: left;
+            cursor: pointer;
+            width: 100%;
+        }
+
+            #dropdown-content li a:hover, .logout-btn:hover {
+                color: red;
+            }
+</style>
+
+<script>
+    var dd = document.querySelector('.dropdown');
+    var ddContent = document.getElementById('dropdown-content');
+    dd.onmouseenter = function () { ddContent.style.display = 'block'; }
+    dd.onmouseleave = function () { ddContent.style.display = 'none'; }
+</script>

@@ -1,0 +1,129 @@
+﻿@model IEnumerable<web_bán_quần_áo.Models.Category>
+
+@{
+    ViewBag.Title = "Danh mục sản phẩm";
+    Layout = "~/Areas/Admin/Views/Shared/_AdminLayout.cshtml";
+}
+
+<h2 class="tieuDe">Danh sách danh mục sản phẩm</h2>
+
+<p>
+    @Html.ActionLink("➕ Thêm danh mục", "Create", null, new { @class = "nutThem" })
+</p>
+
+<table class="bangDM">
+    <tr>
+        <th>Tên danh mục</th>
+        <th>Hành động</th>
+    </tr>
+
+    @foreach (var c in Model)
+    {
+        <tr>
+            <td>@c.CategoryName</td>
+            <td>
+                @Html.ActionLink("Sửa", "Edit", new { id = c.CategoryID }, new { @class = "nut" })
+                @Html.ActionLink("Chi tiết", "Details", new { id = c.CategoryID }, new { @class = "nut" })
+                @Html.ActionLink("Xóa", "Delete", new { id = c.CategoryID }, new { @class = "nut" })
+            </td>
+        </tr>
+    }
+</table>
+
+
+<style>
+    body {
+        background: #ffe4f2;
+        font-family: Arial;
+        line-height: 1.5;
+        margin: 0;
+    }
+
+    .tieuDe {
+        text-align: center;
+        color: #ff2a8b;
+        text-shadow: 1px 1px 2px #ffb6d9;
+        margin-top: 20px;
+        margin-bottom: 10px;
+    }
+
+    .bangDM {
+        width: 90%;
+        margin: auto;
+        border-collapse: collapse;
+        background: white;
+        border: 2px solid #ff99cc;
+        box-shadow: 0 0 8px #ffbddf;
+    }
+
+        .bangDM th {
+            background: #ffb6d9;
+            color: #a8005f;
+            padding: 8px;
+            border: 1px solid #ff8dc6;
+        }
+
+        .bangDM td {
+            padding: 6px;
+            border: 1px solid #ff9bd2;
+            color: #a00055;
+            text-align: center;
+            font-size: 14px;
+            background: #ffe6f3;
+        }
+
+        .bangDM tr:nth-child(even) {
+            background: #ffd3ea;
+        }
+
+        .bangDM tr:hover {
+            background: #ffcae6;
+            transition: 0.25s;
+            transform: scale(1.003);
+        }
+
+    .nutThem {
+        background: #ff66b3;
+        color: white;
+        text-decoration: none;
+        padding: 6px 12px;
+        border-radius: 10px;
+        font-weight: bold;
+        box-shadow: 1px 1px 4px #ff9acb;
+        margin-left: 30px;
+    }
+
+        .nutThem:hover {
+            background: #ff85c8;
+        }
+
+    .nut {
+        background: #ff99cc;
+        padding: 4px 8px;
+        border-radius: 6px;
+        text-decoration: none;
+        margin-right: 3px;
+        color: #70003d;
+        font-weight: bold;
+        font-size: 13px;
+        border: 1px solid #ff66b2;
+    }
+
+        .nut:hover {
+            background: #ffb6d9;
+            color: #a8005f;
+        }
+
+    
+    h2 {
+        font-size: 26px;
+    }
+
+    table td:hover {
+        cursor: pointer;
+    }
+
+    .bangDM td {
+        background: #ffe6f4;
+    }
+</style>

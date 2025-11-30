@@ -1,0 +1,21 @@
+﻿@model List<web_bán_quần_áo.Models.ProductVM>
+
+<h2>Sản phẩm nổi bật</h2>
+<div class="container">
+    @foreach (var item in Model)
+    {
+        <div class="anh">
+            <img src="@Url.Content(item.ProductImage)" alt="@item.ProductName" class="anh-sp" />
+            <p>@item.ProductName</p>
+            <p>@item.ProductPrice VND</p>
+            <p>
+                <span style="color:gold;">&#9733;</span>
+                <span style="color:gold;">&#9733;</span>
+                <span style="color:gold;">&#9733;</span>
+                <span style="color:gold;">&#9733;</span>
+                <span style="color:gold;">&#9733;</span>
+            </p>
+            <a href="@Url.Action("Details", "Product", new { id = item.ProductID })">Xem chi tiết</a>
+        </div>
+    }
+</div>

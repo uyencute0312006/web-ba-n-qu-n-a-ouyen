@@ -1,0 +1,117 @@
+﻿@model web_bán_quần_áo.Models.OrderSuccessVM
+
+@{
+    ViewBag.Title = "Đặt hàng thành công";
+    Layout = "~/Views/Shared/_LayoutPage1.cshtml";
+}
+
+<h2>Đặt hàng thành công</h2>
+
+<div class="box">
+    <h3>Thông tin đơn hàng</h3>
+
+    <p>Mã đơn hàng: @Model.OrderID</p>
+    <p>Ngày đặt: @Model.OrderDateVN</p>
+
+    <p>Tổng tiền: @Model.TotalAmount VNĐ</p>
+    <p>Trạng thái thanh toán: @Model.PaymentStatus</p>
+    <p>Phương thức thanh toán: @Model.PaymentMethod</p>
+    <p>Hình thức giao hàng: @Model.ShippingMethod</p>
+    <p>Địa chỉ giao hàng: @Model.ShippingAddress</p>
+</div>
+
+
+
+<table class="tbl">
+    <tr>
+        <th>Sản phẩm</th>
+        <th>Số lượng</th>
+        <th>Đơn giá</th>
+        <th>Thành tiền</th>
+    </tr>
+
+    @foreach (var i in Model.OrderDetails)
+    {
+        <tr>
+            <td>@i.Product.ProductName</td>
+            <td>@i.Quantity</td>
+            <td>@i.UnitPrice</td>
+            <td>@(i.Quantity * i.UnitPrice)</td>
+        </tr>
+    }
+</table>
+<a href="@Url.Action("MyOrder","Order")" class="btnViewOrder">Xem đơn hàng của tôi</a>
+<a href="@Url.Action("Index","Trangchu")">Quay về trang chủ</a>
+
+
+<style>
+
+    body {
+        background: #ffe6f7;
+        font-family: Arial;
+        margin-top: 20px
+    }
+
+    h2 {
+        color: deeppink;
+        text-align: center
+    }
+
+    .box {
+        padding: 10px;
+        border: 1px solid pink;
+        background: #fff0fa;
+        margin: 10px auto;
+        width: 600px;
+        border-radius: 10px;
+    }
+
+    table.tbl {
+        margin: 0 auto;
+        border-collapse: collapse;
+        width: 600px;
+        background: white;
+        border: 1px solid #ffb6e6;
+    }
+
+    th {
+        background: pink;
+        color: white;
+        padding: 5px;
+        border: 1px solid #ffb6e6
+    }
+
+    td {
+        padding: 5px;
+        border: 1px solid #ffcce9
+    }
+
+    a {
+        display: block;
+        margin-top: 15px;
+        text-align: center;
+        color: hotpink;
+        font-weight: bold
+    }
+
+    
+    tr {
+        background: #fff0fa
+    }
+
+    .box p {
+        margin: 3px 0
+    }
+
+    table.tbl td {
+        font-size: 14px
+    }
+
+    th {
+        font-size: 15px
+    }
+
+    a:hover {
+        color: deeppink
+    }
+</style>

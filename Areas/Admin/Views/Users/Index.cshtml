@@ -1,0 +1,122 @@
+﻿@model IEnumerable<web_bán_quần_áo.Models.User>
+
+@{
+    ViewBag.Title = "Quản lý tài khoản";
+    Layout = "~/Areas/Admin/Views/Shared/_AdminLayout.cshtml";
+}
+
+
+    <h2>Quản lý tài khoản</h2>
+
+    <p style="text-align:center">
+        @Html.ActionLink("Tạo tài khoản mới", "Create", null, new { @class = "nut" })
+    </p>
+
+    <table class="bang">
+        <tr>
+            <th>@Html.DisplayNameFor(m => m.Username)</th>
+            <th>@Html.DisplayNameFor(m => m.Password)</th>
+            <th>@Html.DisplayNameFor(m => m.UserRole)</th>
+            <th>Hành động</th>
+        </tr>
+
+        @foreach (var u in Model)
+        {
+            <tr>
+                <td>@u.Username</td>
+                <td>@u.Password</td>
+                <td>@u.UserRole</td>
+                <td>
+                    
+                    @Html.ActionLink("Chi tiết", "Details", new { id = u.Username }) 
+                   
+                </td>
+            </tr>
+        }
+    </table>
+
+
+
+    <style>
+    body {
+        background: #ffe6f4;
+        font-family: Arial;
+        margin: 0;
+        padding: 0;
+        line-height: 1.5;
+    }
+
+   
+
+    h2 {
+        text-align: center;
+        color: #ff3d9a;
+        font-size: 27px;
+        margin-bottom: 15px;
+        text-shadow: 1px 1px 2px #ffbde4;
+    }
+
+    .bang {
+        width: 100%;
+        border-collapse: collapse;
+        margin-top: 10px;
+    }
+
+        .bang th {
+            background: #ffb6d9;
+            padding: 7px;
+            border: 1px solid #ff99cc;
+            color: #a8005a;
+            text-align: center;
+        }
+
+        .bang td {
+            padding: 6px;
+            border: 1px solid #ff99cc;
+            background: #ffe6f4;
+            color: #b3005c;
+            text-align: center;
+            font-size: 14px;
+        }
+
+        .bang tr:nth-child(even) {
+            background: #ffd6ec;
+        }
+
+        .bang tr:hover {
+            background: #ffcae5;
+            transition: 0.2s;
+            transform: scale(1.002);
+        }
+
+    .nut {
+        background: #ff66b2;
+        color: white;
+        padding: 6px 12px;
+        border-radius: 6px;
+        font-weight: bold;
+        text-decoration: none;
+        box-shadow: 1px 1px 4px #ff94cf;
+    }
+
+        .nut:hover {
+            background: #ff89c6;
+            color: white;
+        }
+
+    a {
+        color: #ff3d9a;
+        font-weight: bold;
+        text-decoration: none;
+    }
+
+        a:hover {
+            color: #b3005c;
+            text-decoration: underline;
+        }
+
+    body {
+        line-height: 1.6;
+    }
+</style>
+    

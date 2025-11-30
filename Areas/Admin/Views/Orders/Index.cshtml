@@ -1,0 +1,87 @@
+﻿@model IEnumerable<web_bán_quần_áo.Models.Order>
+
+@{
+    ViewBag.Title = "Danh sách đơn hàng";
+    Layout = "~/Areas/Admin/Views/Shared/_AdminLayout.cshtml";
+}
+
+<h2>Danh sách đơn hàng</h2>
+
+<p>
+    @Html.ActionLink("➕ Tạo đơn hàng mới", "Create", null, new { @class = "nut" })
+</p>
+
+<table class="bangDM">
+    <tr>
+        <th>Ngày đặt</th>
+        <th>Tổng tiền</th>
+        <th>Trạng thái thanh toán</th>
+        <th>Địa chỉ giao hàng</th>
+        <th>Khách hàng</th>
+        <th>Hành động</th>
+    </tr>
+
+    @foreach (var item in Model)
+    {
+        <tr>
+            <td>@item.OrderDate</td>
+            <td>@item.TotalAmount</td>
+            <td>@item.PaymentStatus</td>
+            <td>@item.ShippingAddress</td>
+            <td>@item.Customer.CustomerName</td>
+            <td>
+              
+                @Html.ActionLink("Chi tiết", "Details", new { id = item.OrderID }, new { @class = "nut" })
+               
+            </td>
+        </tr>
+    }
+</table>
+
+<style>
+    body {
+        font-family: Arial;
+        background: #ffe6f3;
+    }
+
+    h2 {
+        text-align: center;
+        color: #ff3399;
+        margin-top: 20px;
+    }
+
+    .bangDM {
+        width: 90%;
+        margin: auto;
+        border-collapse: collapse;
+        border: 1px solid #ff99cc;
+    }
+
+        .bangDM th, .bangDM td {
+            border: 1px solid #ff99cc;
+            padding: 6px;
+            text-align: center;
+        }
+
+        .bangDM tr:nth-child(even) {
+            background: #ffd6eb;
+        }
+
+        .bangDM tr:hover {
+            background: #ffb3d9;
+        }
+
+    .nut {
+        text-decoration: none;
+        background: #ff99cc;
+        color: white;
+        padding: 4px 8px;
+        border-radius: 5px;
+        font-weight: bold;
+        margin-right: 3px;
+    }
+
+        .nut:hover {
+            background: #ff66b3;
+        }
+</style>

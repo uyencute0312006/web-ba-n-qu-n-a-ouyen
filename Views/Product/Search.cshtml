@@ -1,0 +1,104 @@
+﻿
+@{
+    ViewBag.Title = "Search";
+    Layout = "~/Views/Shared/_LayoutPage1.cshtml";
+  
+}
+
+@model List<web_bán_quần_áo.Models.Product>
+
+
+
+<h2>Kết quả tìm kiếm</h2>
+
+@if (Model == null || !Model.Any())
+{
+    <p>Không tìm thấy sản phẩm nào.</p>
+}
+else
+{
+    <div class="container">
+        @foreach (var item in Model)
+        {
+            <div class="anh">
+                <img src="@Url.Content(item.ProductImage)" alt="@item.ProductName" />
+
+                <h3>@item.ProductName</h3>
+                <p>@item.ProductDecription</p>
+                <p>Giá: @item.ProductPrice.ToString("C")</p>
+                <a href="/Product/Details/@item.ProductID">Xem chi tiết</a>
+            </div>
+        }
+    </div>
+}
+
+<style>
+    body {
+        background-color: #fff0f5;
+        font-family: 'Segoe UI', sans-serif;
+        color: #880e4f; 
+        margin: 0;
+        padding: 0;
+    }
+
+    h2 {
+        text-align: center;
+        color: #ad1457;
+        margin-top: 20px;
+    }
+
+    .container {
+        display: grid;
+        grid-template-columns: repeat(auto-fill, minmax(200px, 1fr));
+        gap: 15px;
+        padding: 20px;
+    }
+
+    .anh {
+        border: 1px solid #f8bbd0; 
+        background-color: #ffe4e1; 
+        padding: 10px;
+        border-radius: 8px;
+        text-align: center;
+        transition: transform 0.2s, box-shadow 0.2s;
+    }
+
+        .anh:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 4px 8px rgba(0,0,0,0.2);
+        }
+
+        .anh img {
+            width: 100%;
+            height: auto;
+            border-radius: 5px;
+        }
+
+        .anh h3 {
+            margin: 10px 0 5px 0;
+            font-size: 18px;
+            color: #c2185b;
+        }
+
+        .anh p {
+            font-size: 14px;
+            color: #880e4f;
+            margin: 5px 0;
+        }
+
+        .anh a {
+            display: inline-block;
+            margin-top: 8px;
+            padding: 5px 10px;
+            background-color: #f48fb1;
+            color: #fff;
+            text-decoration: none;
+            border-radius: 5px;
+            font-size: 14px;
+            transition: background-color 0.2s;
+        }
+
+            .anh a:hover {
+                background-color: #ad1457;
+            }
+</style>

@@ -1,0 +1,116 @@
+﻿
+@{
+    ViewBag.Title = "Details";
+    Layout = "~/Views/Shared/_LayoutPage1.cshtml";
+}
+
+@model web_bán_quần_áo.Models.Order
+<div class="uyen">
+<a href="@Url.Action("MyOrder", "Order")"
+   style="background-color:#ff66aa; color:white; padding:8px 12px; text-decoration:none; border-radius:5px;">
+    ← Quay lại 
+</a>
+<h2>Chi tiết đơn hàng #@Model.OrderID</h2>
+
+<p><b>Ngày đặt:</b> @Model.OrderDate.ToShortDateString()</p>
+<p><b>Tổng tiền:</b> @Model.TotalAmount</p>
+<p><b>Trạng thái thanh toán:</b> @Model.PaymentStatus</p>
+<p><b>Địa chỉ giao:</b> @Model.ShippingAddress</p>
+
+<hr />
+
+<h3>Sản phẩm trong đơn:</h3>
+
+<table border="1" cellpadding="8">
+    <tr>
+        <th>Hình ảnh</th>
+        <th>Tên sản phẩm</th>
+        <th>Số lượng</th>
+        <th>Giá</th>
+        <th>Tổng</th>
+    </tr>
+
+    @foreach (var item in Model.OrderDetails)
+    {
+        <tr>
+           <td>
+               <img src="@Url.Content(item.Product.ProductImage)"
+                    
+                    style="width:100px; height:100px; object-fit:cover;" />
+           </td>
+            <td>@item.Product.ProductName</td>
+            <td>@item.Quantity</td>
+            <td>@item.UnitPrice</td>
+            <td>@item.TotalPrice</td>
+
+            <td>
+                <!-- FORM MUA LẠI CHO TỪNG SẢN PHẨM -->
+                <form action="@Url.Action("ReorderSingle", "Order")" method="post">
+                    <input type="hidden" name="productId" value="@item.ProductID" />
+                    <input type="hidden" name="quantity" value="@item.Quantity" />
+                    <button type="submit"
+                            style="background-color:#ff66aa; color:white; padding:5px 8px; border-radius:5px;">
+                        🛒 Mua lại
+                    </button>
+                </form>
+            </td>
+        </tr>
+      
+    }
+</table>
+<form action="@Url.Action("ReorderAll", "Order")" method="post">
+    <input type="hidden" name="orderId" value="@Model.OrderID" />
+    <button type="submit"
+            style="background-color:#ff66aa; color:white; padding:8px 12px; border-radius:5px; margin-top:10px;">
+        🛒 Mua lại tất cả sản phẩm
+    </button>
+</form>
+    </div>
+
+<style>
+    .uyen{
+        margin:50px;
+
+    }
+    body {
+        background-color: #ffe6f0;
+        font-family: Comic Sans MS, cursive, sans-serif;
+        color: #b30059;
+    }
+
+    h2, h3 {
+        color: #ff3399;
+        text-shadow: 1px 1px 2px #ffcccc;
+    }
+
+    p {
+        font-size: 16px;
+        line-height: 1.5;
+    }
+
+    table {
+        width: 100%;
+        border-collapse: collapse;
+        margin-top: 15px;
+        background-color: #ffd6e6;
+    }
+
+    th {
+        background-color: #ff99cc;
+        color: white;
+        padding: 10px;
+        border: 2px solid #ff66aa;
+    }
+
+    td {
+        text-align: center;
+        padding: 8px;
+        border: 1px solid #ff66aa;
+    }
+
+    tr:nth-child(even) {
+        background-color: #ffe6f2;
+    }
+</style>
+
+

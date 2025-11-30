@@ -1,0 +1,68 @@
+﻿<!DOCTYPE html>
+<html>
+<head>
+    <meta charset="utf-8" />
+    <title>@ViewBag.Title</title>
+    <style>
+      
+            .sidebar
+
+        {
+            width: 180px;
+            background: #ffdef2;
+            height: 100vh;
+            float: left;
+            padding-top: 10px;
+            border-right: 1px solid pink;
+        }
+
+        .sidebar h2 {
+            text-align: center;
+            color: #ff2a8b;
+            margin-bottom: 15px;
+        }
+
+        .menu-item {
+            display: block;
+            padding: 8px;
+            text-decoration: none;
+            color: #ff2a8b;
+            font-weight: bold;
+            border-bottom: 1px solid #ffc3dd;
+        }
+
+            .menu-item:hover {
+                background: #ffcbe4;
+                color: #cc006f;
+            }
+
+        .content {
+            margin-left: 180px;
+            padding: 15px;
+            background: #fff0fa;
+            min-height: 100vh;
+        }
+
+      </style >
+        </head >
+
+        <body >
+
+        <div class="sidebar" >
+        <h2 > Admin</h2 >
+
+        <a href="/Admin/Users/Index" class="menu-item" > Tài khoản</a >
+        <a href="/Admin/Customers/Index" class="menu-item" > Khách hàng</a >
+        <a href="/Admin/Categories/Index" class="menu-item" > Danh mục</a >
+        <a href="/Admin/Products/Index" class="menu-item" > Sản phẩm</a >
+        <a href="/Admin/Orders/Index" class="menu-item" > Đơn hàng</a >
+        <a href="/Admin/OrderDetails/Index" class="menu-item" > Chi tiết đơn hàng</a >
+        <a href="/Trangchu/Index" class="menu-item" > 🏠Trang chủ</a >
+        </div >
+
+        <div class="content" >
+        @RenderBody()
+        </div >
+
+        </body >
+        </html >

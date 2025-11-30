@@ -1,0 +1,47 @@
+﻿@model IEnumerable<web_bán_quần_áo.Models.Product>
+@{  Layout = "~/Views/Shared/_LayoutPage1.cshtml"; }
+
+
+<body>
+    <h2 style="text-align:center;color:#ff4fa2;">Danh sách sản phẩm</h2>
+
+    <div class="list-sp">
+        @foreach (var item in Model)
+        {
+            <div class="card-sp">
+                <img src="@Url.Content(item.ProductImage)" alt="@item.ProductName" class="anh-sp" />
+                <h3 style="color:#ff3377;">@item.ProductName</h3>
+                <p style="color:#ff66aa;">@item.ProductPrice.ToString("C")</p>
+                <a href="@Url.Action("Details", "Product", new { id = item.ProductID, categoryId = item.CategoryID  })" class="btn-xem">Xem chi tiết</a>
+            </div>
+        }
+    </div>
+</body>
+<style>
+    body {
+        background-color: #ffb6d9;
+    }
+
+    .list-sp {
+        display: grid;
+        grid-template-columns: repeat(5, 1fr);
+        gap: 15px;
+        padding: 10px;
+    }
+
+    .card-sp {
+        background: #fff0f5;
+        border: 1px solid #ff99cc;
+        padding: 10px;
+        border-radius: 5px;
+        text-align: center;
+    }
+
+    .anh-sp {
+        width: 100%;
+        height: 150px;
+        object-fit: cover;
+        border: 1px solid #ffb6d9;
+        margin-bottom: 5px;
+    }
+</style>

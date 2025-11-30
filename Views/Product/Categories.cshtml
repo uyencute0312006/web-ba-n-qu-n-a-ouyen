@@ -1,0 +1,96 @@
+﻿@model IEnumerable<web_bán_quần_áo.Models.Category>
+@{  Layout = "~/Views/Shared/_LayoutPage1.cshtml"; }
+<!DOCTYPE html>
+<html>
+<head>
+    <meta charset="utf-8" />
+    <title>Danh mục sản phẩm</title>
+    <style>
+        body {
+            background-color:rgba(255,105,180,0.3);
+            height:100%;
+            margin: 0;
+            padding: 0;
+            font-family: Arial;
+        }
+
+        .container {
+            padding: 10px;
+            margin: 20px auto;
+            max-width: 500px;
+        }
+
+        h2 {
+            color: #ff4fa3;
+            text-align: center;
+            margin-bottom: 10px;
+        }
+
+        .category-list {
+            display: flex;
+            flex-direction: column;
+            gap: 15px;
+        }
+
+        .category-card {
+            border: 1px solid #ff99cc;
+            background: #fff0f5;
+            padding: 10px;
+            border-radius: 5px;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            box-shadow: 0 1px 2px rgba(0,0,0,0.1);
+        }
+
+            .category-card img {
+                width: 80px;
+                height: 80px;
+                object-fit: cover;
+                margin-right: 10px;
+                border: 1px solid #ffb6d9;
+                border-radius: 4px;
+            }
+
+            .category-card:hover {
+                box-shadow: 0 4px 6px rgba(255,105,180,0.3);
+            }
+
+        .category-name {
+            color: #ff4fa3;
+            font-weight: bold;
+            font-size: 16px;
+        }
+
+        p {
+            margin: 0;
+            padding: 0;
+            color: #ff66aa;
+        }
+        
+
+        .list-sp {
+            display: flex;
+            flex-direction: column;
+            gap: 5px;
+        }
+     
+
+    </style>
+</head>
+<body>
+   
+        <div class="container">
+            <h2>Danh mục sản phẩm</h2>
+            <div class="category-list">
+                @foreach (var category in Model)
+                {
+                    <div class="category-card" onclick="location.href='@Url.Action("ListByCategory","Product", new { categoryId = category.CategoryID })'">
+
+                        <div class="category-name">@category.CategoryName</div>
+                    </div>
+                }
+            </div>
+        </div>
+</body>
+</html>

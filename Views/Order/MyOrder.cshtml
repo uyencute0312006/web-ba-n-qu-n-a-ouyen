@@ -1,0 +1,142 @@
+﻿@{
+    ViewBag.Title = "MyOrder";
+    Layout = "~/Views/Shared/_LayoutPage1.cshtml";
+}
+
+@model List<web_bán_quần_áo.Models.MyOrderVM>
+
+
+
+
+<h2>Đơn hàng của tôi</h2>
+
+<h3 style="text-align:center; color:deeppink;">Tìm kiếm đơn hàng</h3>
+
+
+<div style="text-align:center; margin-bottom:10px;">
+    <form method="get" action="@Url.Action("MyOrder")" style="display:inline-block;">
+        <input type="text" name="search" placeholder="Nhập mã đơn hoặc tên sản phẩm" value="@ViewBag.SearchTerm" />
+        <button type="submit">Tìm kiếm</button>
+    </form>
+</div>
+
+<ul style="text-align:center; margin-bottom:20px;">
+    <li style="display:inline-block; margin:0 10px;"><a href="@Url.Action("MyOrder", new { status = "All" })" @(ViewBag.SelectedStatus == "All" ? "style='font-weight:bold;'" : "")>Tất cả</a></li>
+    <li style="display:inline-block; margin:0 10px;"><a href="@Url.Action("MyOrder", new { status = "Chưa thanh toán" })">Chờ thanh toán</a></li>
+    <li style="display:inline-block; margin:0 10px;"><a href="@Url.Action("MyOrder", new { status = "Đang xử lý" })">Đang xử lý</a></li>
+    <li style="display:inline-block; margin:0 10px;"><a href="@Url.Action("MyOrder", new { status = "Đang vận chuyển" })">Đang vận chuyển</a></li>
+    <li style="display:inline-block; margin:0 10px;"><a href="@Url.Action("MyOrder", new { status = "Đã giao" })">Đã giao</a></li>
+    <li style="display:inline-block; margin:0 10px;"><a href="@Url.Action("MyOrder", new { status = "Đã hủy" })">Đã hủy</a></li>
+</ul>
+
+
+<table border="1" cellpadding="5">
+    <tr>
+        <th>Mã đơn</th>
+        <th>Ngày đặt</th>
+        <th>Trạng thái</th>
+        <th>Tổng tiền</th>
+        <th>Sản phẩm</th>
+        <th>Thao tác</th>
+    </tr>
+    @foreach (var item in Model)
+    {
+        <tr>
+            <td>@item.OrderID</td>
+            <td>@item.OrderDate.ToString("dd/MM/yyyy HH:mm")</td>
+            <td>@item.PaymentStatus</td>
+            <td>@item.TotalAmount.ToString("N0") VNĐ</td>
+            <td>@item.ProductNames</td>
+            <td>
+                <a href="/Order/Details/@item.OrderID">Xem chi tiết</a> |
+
+
+                @using (Html.BeginForm("CancelOrder", "Order", FormMethod.Post, new { style = "display:inline;" }))
+                {
+                    <input type="hidden" name="orderId" value="@item.OrderID" />
+                    <button type="submit" style="background-color:red; color:white; padding:5px 8px; border-radius:5px;">
+                        Hủy đơn
+                    </button>
+                }
+            </td>
+        </tr>
+    }
+</table>
+
+<style>
+    body {
+        background: #ffe6f2;
+        margin: 0;
+        padding: 0;
+        font-family: Arial;
+    }
+
+    .menu-tren {
+        background: hotpink;
+        padding: 8px;
+    }
+
+        .menu-tren a {
+            color: white;
+            font-weight: bold;
+            text-decoration: none;
+            margin-left: 10px;
+        }
+
+            .menu-tren a:hover {
+                text-decoration: underline;
+            }
+
+    h2 {
+        color: deeppink;
+        text-align: center;
+        margin-bottom: 10px;
+    }
+
+    table {
+        border: 1px solid pink;
+        width: 90%;
+        margin: 10px auto;
+        background: white;
+    }
+
+    td, th {
+        padding: 5px;
+        text-align: center;
+    }
+
+    ul {
+        list-style: none;
+        padding: 0;
+        margin: 10px;
+        text-align: center;
+    }
+
+    li {
+        display: inline-block;
+        margin: 0 15px;
+    }
+
+    a {
+        color: hotpink;
+        text-decoration: none;
+        font-weight: bold;
+    }
+
+        a:hover {
+            color: red;
+        }
+
+    input {
+        padding: 3px;
+        margin-right: 5px;
+    }
+
+    button {
+        background: pink;
+        color: white;
+        border: none;
+        padding: 3px 8px;
+        cursor: pointer;
+    }
+</style>
